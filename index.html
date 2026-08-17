@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>xoriant</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <script src="./index.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <section class="overflow-hidden w-full h-[441px] lg:h-screen bg-[url('./images/bg-img.png')] lg:bg-cover bg-center">
+        <header class="relative lg:z-[110]" id="header">
+            <nav class="px-[10px] pt-6 pb-[45px] lg:pb-[131px] lg:px-0">
+                <div
+                    class="headermain py-[6px] lg:py-3 flex justify-between items-center border border-[#FFFFFF1A] max-w-[1336px] px-6 w-full m-auto bg-[#FFFFFF0D] rounded-full">
+                    <div class="max-w-[136px] w-full h-auto">
+                        <img src="./images/logo-img.png" alt="logo-img" class="h-full w-full" />
+                    </div>
+                    <ul class="hidden lg:flex gap-[38px] items-center text-sm leading-[21px] font-semibold text-[var(--bg-color)]"
+                        id="dropDownList">
+                        <li class="flex gap-1 items-center bg-[#FFFFFF1A]/10 cursor-pointer hover:text-[#14BB30]"
+                            data-target="firstData">
+                            <span>HI</span>
+                            <img src="./images/nav-circle.png" alt="nav-circle" />
+                            <span>AI</span>
+                        </li>
+                        <li data-target="industries" class="cursor-pointer hover:text-[#14BB30]">Industries</li>
+                        <li data-target="competencies" class="cursor-pointer hover:text-[#14BB30]">Competencies</li>
+                        <li data-target="about" class="cursor-pointer hover:text-[#14BB30]">About</li>
+                    </ul>
+                    <div
+                        class="hidden lg:flex gap-5 items-center text-sm leading-[21px] font-semibold text-[var(--bg-color)]">
+                        <span class="cursor-pointer hover:text-[#14BB30]">Insights</span>
+                        <span class="cursor-pointer hover:text-[#14BB30]">Careers</span>
+                        <button class="primary__btn bg-[#14BB30] hover:bg-[#14BB30]/50">Contact</button>
+                    </div>
+                    <div class="lg:hidden text-white text-3xl hamburger" id="menuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div
+            class="max-w-[666px] w-full lg:m-auto text-center font-gambarino font-normal text-5xl lg:text-[100px] leading-[90%] lg:leading-[100%] text-[var(--bg-color)]">
+            <h1>Engineering New Horizons of Possibility</h1>
+        </div>
+    </section>
+
+    <!-- drop-down  -->
+    <div id="dropDown"
+        class="fixed top-0 right-0 left-0 z-100  -translate-y-full transition-transform duration-500 ease-in-out pt-3 px-[10px] pb-16 bg-[#fff]">
+        <div class="container">
+            <div id="dropDown__content" class="pt-30">
+
+            </div>
+        </div>
+    </div>
+
+    <!-- //mobile menu  -->
+    <div id="overlay" class="fixed inset-0 z-40 hidden bg-black/30 backdrop-blur-md"></div>
+    <div id="mobileMenu"
+        class="fixed top-0 right-0 left-0 z-100 translate-x-full transition-transform duration-[350ms] ease-in-out pt-3 px-[10px] pb-[23px] bg-[#fff]">
+        <div class="flex flex-col gap-8">
+            <div class="flex justify-between items-center pt-3 pl-5 pb-[6px] pr-2">
+                <div class="max-w-[80px] h-7 w-full">
+                    <img src="./images/mobile-logo.png" alt="logo-img" class="h-full w-full">
+                </div>
+                <div class="max-w-[24px] h-6 w-full" id="closeBtn">
+                    <img src="./images/x.png" alt="cross-img" class="h-full w-full">
+                </div>
+            </div>
+            <div class="flex flex-col items-start px-[30px]  gap-[15px]">
+                <div class="flex items-center justify-center gap-1">
+                    <span class="font-semibold text-sm leading-[21px] text-[#1D1F1F]">HI</span>
+                    <div class="max-w-[30px] h-[30px] w-full">
+                        <img src="./images/yin-yang-img.png" alt="yin-yang-img" class="h-full w-full" />
+                    </div>
+                    <span class="font-semibold text-sm leading-[21px] text-[#1D1F1F]">AI</span>
+                </div>
+                <ul
+                    class="flex flex-col items-start justify-center w-full font-semibold text-sm leading-[21px] text-[#1D1F1F] gap-[15px]">
+                    <li class="flex items-center justify-between w-full accordion-btn" data-target="industriesContent">
+                        <span>Industries</span>
+                        <span class="accordion-icon text-base">+</span>
+                    </li>
+                    <ul id="industriesContent"
+                        class="accordion-content  hidden flex-col items-start justify-center w-full font-semibold text-sm leading-[21px] text-[#717373] gap-[15px]">
+                        <li>Financial Services</li>
+                        <li>Technology</li>
+                        <li>Consumer</li>
+                        <li>Industrials</li>
+                        <li>Healthcare</li>
+                        <li>Other</li>
+                    </ul>
+                    <li class="flex items-center justify-between w-full accordion-btn"
+                        data-target="competenciesContent">
+                        <span>Competencies</span>
+                        <span class="accordion-icon text-base">+</span>
+                    </li>
+                    <ul id="competenciesContent"
+                        class="accordion-content hidden flex-col items-start justify-center w-full font-semibold text-sm leading-[21px] text-[#717373] gap-[15px]">
+                        <li>Digital Engineering</li>
+                        <li>Cloud</li>
+                        <li>Data & AI</li>
+                        <li>Experience Design</li>
+                    </ul>
+                    <li class="flex items-center justify-between w-full accordion-btn" data-target="insightsContent">
+                        <span>Insights</span>
+                        <span class="accordion-icon text-base">+</span>
+                    </li>
+                    <ul id="insightsContent"
+                        class="accordion-content hidden flex-col items-start justify-center w-full font-semibold text-sm leading-[21px] text-[#717373] gap-[15px]">
+                        <li>Blogs</li>
+                        <li>Podcasts</li>
+                        <li>White Papers</li>
+                    </ul>
+                    <li class="flex items-center justify-between w-full accordion-btn" data-target="aboutContent">
+                        <span>About</span>
+                        <span class="accordion-icon text-base">+</span>
+                    </li>
+                    <ul id="aboutContent"
+                        class="accordion-content hidden flex-col items-start justify-center w-full font-semibold text-sm leading-[21px] text-[#717373] gap-[15px]">
+                        <li>Services</li>
+                        <li>Technology</li>
+                        <li>Projects</li>
+                    </ul>
+                </ul>
+                <div class="flex flex-col items-start gap-[26px]">
+                    <span class="font-semibold text-sm leading-[21px] text-[#1D1F1F]">Careers</span>
+                    <button class="primary__btn bg-[#14BB30] hover:bg-[#14BB30]/50">
+                        Contact
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <section class="pt-10 pb-[86px] lg:pt-[142px] lg:pb-[144px] px-6">
+        <div class="max-w-[1170px] w-full m-auto">
+            <div
+                class="flex flex-col items-center justify-center text-center gap-8 text-[19px] leading-[140%]  lg:text-[32px] lg:leading-[200%] text-[#717373]">
+                <p class="font-light">
+                    Xoriant is the high‑impact engineering partner for ambitious
+                    enterprises that want to lead, not follow, using Human Ingenuity and
+                    applied AI to engineer to a vision, not just to a spec, and to turn
+                    platforms, data, and intelligence into measurable outcomes that
+                    clients feel and competitors notice.
+                </p>
+                <span class="font-bold">Together we create New Horizons</span>
+            </div>
+        </div>
+    </section>
+    <section class="pt-15 bg-linear-to-b from-[#F8F9F9] to-[#F8F9F900] lg:pt-27">
+        <div class="container px-6">
+            <div class="flex flex-col items-center justify-center gap-15 lg:gap-4">
+                <div class="flex flex-col items-center justify-center gap-9">
+                    <div class="flex flex-col items-center justify-center gap-[22px]">
+                        <h1 class="font-normal text-4xl leading-[100%] lg:text-[75px] lg:leading-[78%] text-[#14BB30]">
+                            Our<span class="text-[#1D1F1F]"> Philosophy </span>
+                        </h1>
+                        <p
+                            class="text-sm leading-[21px] font-bold text-[#1D1F1F] tracking-[5.61px] lg:text-[17px] lg:leading-[136%]">
+                            IN AN ERA OF AI
+                        </p>
+                    </div>
+                    <div class="max-w-[1023px] w-full text-center">
+                        <p class="text-[17px] leading-[160%] font-normal text-[#1D1F1F]  lg:leading-[200%]">
+                            Creating a world where every ambitious enterprise becomes an
+                            AI‑defined business that continuously reimagines what’s
+                            possible, using AI to amplify human experience, society and
+                            life. In this future, technology serves human purpose.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-stretch justify-center gap-10 lg:gap-[21px] lg:flex-row lg:px-0">
+                    <div
+                        class="cursor-pointer pt-9 pb-9 lg:pt-[101px] lg:pb-[58px] flex flex-col items-center justify-center gap-8 lg:gap-20 bg-linear-to-b from-[#F8F9F900]/0 to-[#F8F9F9] px-5 lg:px-[77px] flex-1">
+                        <div class="flex items-center justify-center">
+                            <span
+                                class="font-gambarino font-normal text-[25px] lg:text-[61px] leading-[95%] text-[#427F4C]">HI</span>
+                            <div class="max-w-[147px] lg:max-w-[351px] w-full">
+                                <img src="./images/yin-yang-img.png" alt="yin-yang-img" class="h-full w-full" />
+                            </div>
+                            <span
+                                class="font-gambarino font-normal text-[25px] lg:text-[61px] leading-[95%] text-[#1A5F90]">AI</span>
+                        </div>
+                        <div
+                            class="flex flex-col gap-10 lg:gap-[70px] items-start justify-center lg:max-w-[555px] w-full">
+                            <div class="flex flex-col gap-5 lg:gap-[9px] items-start justify-center">
+                                <h4
+                                    class="text-xl leading-[140%] lg:text-[28px] lg:leading-[95%] text-[#1D1F1F] font-medium lg:whitespace-nowrap">
+                                    Human Ingenuity + Artificial Intelligence
+                                </h4>
+                                <p class="text-[17px] leading-[160%] lg:leading-[200%] text-[#1D1F1F] font-normal">
+                                    Blending Human Ingenuity with applied AI to define, design,
+                                    build and run solutions that stay deeply human, even as they
+                                    become brilliantly intelligent.
+                                </p>
+                            </div>
+                            <button
+                                class="primary__btn bg-[#14BB30] hover:bg-[#14BB30]/50 px-3 flex gap-3 uppercase items-center justify-center">
+                                <span class="lg:hidden">Human-led AI</span>
+                                <span class="hidden lg:block"> Human centric, Ai in the loop</span>
+                                <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer pt-9 pb-9 lg:pt-[29px] lg:pb-[58px] flex flex-col items-center justify-center gap-8 lg:gap-0 bg-linear-to-b from-[#F8F9F900]/0 to-[#F8F9F9] px-5 lg:px-[77px] flex-1">
+                        <div class="max-w-[134px] lg:max-w-[334px] w-full h-auto">
+                            <img src="./images/brain-img.png" alt="yin-yang-img" class="h-full w-full" />
+                        </div>
+                        <div
+                            class="flex flex-col gap-10 lg:gap-[70px] items-start justify-center lg:max-w-[555px] w-full">
+                            <div class="flex flex-col gap-5 lg:gap-[9px] items-start justify-center">
+                                <h4
+                                    class="text-xl leading-[140%] lg:text-[28px] lg:leading-[95%] text-[#1D1F1F] font-medium">
+                                    House of Xfactors
+                                </h4>
+                                <p class="text-[17px] leading-[160%] lg:leading-[200%] text-[#1D1F1F] font-normal">
+                                    The House of X‑Factors is where we develop the right‑brain
+                                    skills, facilitation, imagination, creative
+                                    problem‑definition, that unlock the full power of our
+                                    engineering and AI.
+                                </p>
+                            </div>
+                            <button
+                                class="primary__btn bg-[#14BB30] hover:bg-[#14BB30]/50 px-3 flex gap-3 uppercase items-center justify-center">
+                                <span class="lg:hidden">Whole-Brain</span>
+                                <span class="hidden lg:block"> Whole brain thinking</span>
+                                <img src="./images/arrow.png" alt="arrow" class="h-[14px] w-[14px]" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pt-[90px] lg:pt-[196px] pb-[30px] lg:pb-[93px] px-6 lg:px-0">
+        <div class="container">
+            <div class="flex gap-[30px] lg:gap-[113px] flex-col items-center justify-center">
+                <div class="flex gap-[23px] flex-col items-center justify-center">
+                    <h1
+                        class="font-gambarino font-normal text-[36px] leading-[100%] lg:text-[75px] lg:leading-[78%] text-[#1D1F1F]">
+                        Industries
+                    </h1>
+                    <p
+                        class="text-sm leading-[21px] lg:text-[17px] lg:leading-[136%] text-[#1D1F1F] font-bold uppercase tracking-[5.61px]">
+                        Shaping new Horizons across sectors
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 gap-4 lg:gap-[58px] md:grid-cols-2 lg:grid-cols-3">
+                    <div class="relative overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px] w-full">
+                            <img src="./images/card-img1.png" alt="Financial Services"
+                                class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Financial Services
+                        </h3>
+                    </div>
+
+                    <div class="relative w-full overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px] w-full">
+                            <img src="./images/card-img2.png" alt="Technology" class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Technology
+                        </h3>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px]  w-full">
+                            <img src="./images/card-img3.png" alt="Consumer" class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Consumer
+                        </h3>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px]  w-full">
+                            <img src="./images/card-img4.png" alt="Industrials" class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Industrials
+                        </h3>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px]  w-full">
+                            <img src="./images/card-img5.png" alt="Healthcare" class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Healthcare
+                        </h3>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-[10px] cursor-pointer transition-transform duration-700 ease-out hover:scale-[1.03]">
+                        <div class="h-auto max-w-[439px]  w-full">
+                            <img src="./images/card-img6.png" alt="Other" class="h-full w-full object-cover" />
+                        </div>
+                        <h3
+                            class="absolute bottom-5 text-xl font-bold text-white left-1/2 -translate-x-1/2 lg:translate-x-0 lg:text-[28px] lg:left-[33px] text-center">
+                            Other
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pt-15 pb-[90px] px-6 lg:pt-[93px] lg:pb-[142px] lg:px-0">
+        <div class="container">
+            <div class="flex flex-col justify-center items-center gap-8">
+                <div class="flex gap-[23px] flex-col items-center justify-center">
+                    <h1
+                        class="font-gambarino font-normal text-4xl leading-[100%] lg:text-[75px] lg:leading-[78%] text-[#1D1F1F]">
+                        Competencies
+                    </h1>
+                    <p
+                        class="text-sm leading-[21px] text-center lg:text-[17px] lg:leading-[136%] text-[#1D1F1F] font-bold uppercase tracking-[5.61px]">
+                        our houses of xfactors
+                    </p>
+                </div>
+                <div
+                    class="flex items-stretch justify-start gap-4 overflow-x-auto w-full lg:justify-center lg:overflow-visible">
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-13 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F]">
+                            Engineering
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/engineering.png" alt="engineering" class="h-full w-full" />
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-1 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F] max-w-[143px] w-full text-center">
+                            Cloud & Security
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/cloud_security.png" alt="cloud_security" class="h-full w-full" />
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-12 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F]">
+                            Quality
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/quality.png" alt="quality" class="h-full w-full" />
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-11 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F]">
+                            Data & AI
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/data_ai.png" alt="data_ai" class="h-full w-full" />
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-10 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F] text-center">
+                            Customer Experience
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/customer.png" alt="customer" class="h-full w-full" />
+                        </div>
+                    </div>
+                    <div
+                        class="cursor-pointer flex flex-col shrink-0 max-w-[191px] w-full h-[306px] items-center justify-center bg-[#F3F3F5] pt-[50px] gap-10 rounded-lg">
+                        <h4 class="font-bold text-xl leading-[100%] text-[#1D1F1F] text-center">
+                            Supply Chain
+                        </h4>
+                        <div class="max-w-[191px] w-full">
+                            <img src="./images/supply.png" alt="supply" class="h-full w-full" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pb-[61px] lg:pb-[134px] px-6 lg:px-0">
+        <div class="container">
+            <div class="flex justify-center items-center w-full flex-col lg:flex-row">
+                <div class="flex flex-col items-start max-w-[530px] w-full justify-center gap-5 lg:gap-[43px]">
+                    <h1
+                        class="font-gambarino font-normal text-4xl leading-[100%] text-center lg:text-[75px] lg:leading-[96%] text-[#1D1F1F] lg:text-start">
+                        Why leaders <span class="text-[#14BB30]"> choose </span> Xoriant?
+                    </h1>
+                    <p
+                        class="font-normal text-sm leading-[21px] tracking-[5.61px] text-center lg:tracking-normal lg:text-[21px] lg:leading-[200%] text-[#1D1F1F] lg:text-start">
+                        Beyond capabilities, clients stay with us because of how it feels
+                        to work together.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center lg:px-[55px] gap-4 lg:gap-10">
+                    <div class="cursor-pointer relative overflow-hidden pt-[29px] lg:pt-[37px] max-w-[546px] w-full pb-[31px] px-[19px] lg:px-[61px] flex flex-col items-center justify-center gap-[15px] lg:gap-7 bg-white rounded-[10px] shadow-[0_10px_35px_rgba(0,0,0,0.08)] after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.75)_35%,rgba(255,255,255,0)_65%)]
+    after:z-10 after:pointer-events-none">
+                        <h4 class="font-gambarino font-normal text-2xl lg:text-[35px] leading-[100%] text-[#1D1F1F]">
+                            Feel Understood
+                        </h4>
+
+                        <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1F] text-center">
+                            By teams who listen first and design around your reality, not a
+                            generic playbook.
+                        </p>
+                    </div>
+                    <div
+                        class="cursor-pointer pt-[29px] lg:pt-[37px] max-w-[546px] w-full pb-[31px] px-[19px] lg:px-[61px] flex flex-col items-center justify-center gap-[15px] lg:gap-7 bg-[#FFFFFF] rounded-[10px] shadow-[0_10px_35px_rgba(0,0,0,0.08)]">
+                        <h4 class="font-gambarino font-normal text-2xl lg:text-[35px] leading-[100%] text-[#1D1F1F]">
+                            Feel Understood
+                        </h4>
+                        <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1F] text-center">
+                            By teams who listen first and design around your reality, not a
+                            generic playbook.
+                        </p>
+                    </div>
+                    <div
+                        class="cursor-pointer relative overflow-hidden pt-[29px] lg:pt-[37px] max-w-[546px] w-full pb-[31px] px-[19px] lg:px-[61px] flex flex-col items-center justify-center gap-[15px] lg:gap-7 bg-white rounded-[10px] shadow-[0_10px_35px_rgba(0,0,0,0.08)] after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(255,255,255,0)_40%,rgba(255,255,255,0.75)_70%,#FFFFFF_100%)] after:z-10 after:pointer-events-none">
+                        <h4 class="font-gambarino font-normal text-2xl lg:text-[35px] leading-[100%] text-[#1D1F1F]">
+                            Feel Understood
+                        </h4>
+
+                        <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1F] text-center">
+                            By teams who listen first and design around your reality, not a
+                            generic playbook.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="hidden bg-[url('./images/sunset-bg.png')] h-screen bg-center bg-no-repeat w-full overflow-hidden relative lg:block">
+        <div class="container px-6 h-full">
+            <h2
+                class="absolute left-1/2 top-[319px] z-10 -translate-x-1/2 whitespace-nowrap font-gambarino font-normal text-[75px] leading-[78%] text-[var(--bg-color)]">
+                How can we help?
+            </h2>
+            <div
+                class="absolute container bottom-0 left-1/2 flex flex-col md:flex-row -translate-x-1/2 justify-center items-end gap-5">
+                <div
+                    class="flex h-[261px] max-w-[345px] w-full gap-[14px] flex-col items-center justify-start rounded-t-[6px] bg-[#E2E5E4] px-8 pt-[27px] text-center">
+                    <h3 class="text-[28px] font-bold leading-[120%] text-[#1D1F1F]">
+                        Customer Experience
+                    </h3>
+
+                    <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1D80]">
+                        Understand people deeply, design new journeys and bring them to
+                        life with digital products and services.
+                    </p>
+                </div>
+                <div
+                    class="flex h-[261px] max-w-[345px] w-full gap-[14px] flex-col items-center justify-start rounded-t-[6px] bg-[#E2E5E4] px-8 pt-[27px] text-center">
+                    <h3 class="text-[28px] font-bold leading-[120%] text-[#1D1F1F]">
+                        Platforms & Operations
+                    </h3>
+
+                    <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1D80]">
+                        Simplify legacy, automate the right things and build resilient
+                        platforms ready for what’s next.
+                    </p>
+                </div>
+                <div
+                    class="flex h-[396px] max-w-[345px] w-full gap-[34px] flex-col items-center justify-start rounded-t-[6px] bg-[#14BB30] px-8 pt-[27px] text-center">
+                    <h3 class="text-[28px] font-bold leading-[120%] text-[var(--bg-color)]">
+                        AI & Data
+                    </h3>
+
+                    <p class="text-[17px] leading-[180%] font-normal text-[var(--bg-color)]">
+                        Move beyond buzzwords to practical, human‑centric applications of
+                        AI and data that create real value.
+                    </p>
+                </div>
+                <div
+                    class="flex h-[261px] max-w-[345px] w-full gap-[14px] flex-col items-center justify-start rounded-t-[6px] bg-[#E2E5E4] px-8 pt-[27px] text-center">
+                    <h3 class="text-[28px] font-bold leading-[120%] text-[#1D1F1F]">
+                        Help me Figure This Out
+                    </h3>
+
+                    <p class="text-[17px] leading-[180%] font-normal text-[#1D1F1D80]">
+                        Not sure where to start? Let’s map your challenges together and
+                        uncover the opportunities you may not see yet.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="pt-[90px] lg:pt-[117px] lg:pb-15">
+        <div class="container px-6">
+            <div class="flex flex-col items-center justify-center gap-5 lg:gap-21 w-full">
+                <h2 class="hidden font-gambarino font-normal text-[75px] leading-[78%] text-[#1D1F1F] lg:block"> <span
+                        class="text-[#14BB30]"> Stay</span> tuned </h2>
+                <h2
+                    class="block text-center font-gambarino font-normal text-4xl leading-[100%] text-[#1D1F1F] lg:hidden">
+                    Keeping You <span class="text-[#14BB30]"> Updated </span></h2>
+                <div class="lg:hidden flex flex-col items-center justify-center gap-4">
+                    <button
+                        class="cursor-pointer px-6 pt-[6px] pb-[7px] font-semibold rounded-full flex gap-3 uppercase items-center justify-center text-sm bg-[#1D1F1F] text-[var(--bg-color)]">
+                        <span>Subscribe</span>
+                        <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                    </button>
+                    <button
+                        class="primary__btn py-3 flex gap-3 uppercase items-center justify-center text-base bg-[#14BB30] hover:bg-[#14BB30]/50">
+                        <span>Other insights</span>
+                        <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                    </button>
+                </div>
+                <div class="flex flex-col items-center justify-center mt-7 gap-[65px] w-full lg:mt-0">
+                    <div class="flex flex-col items-center justify-center gap-9 w-full">
+                        <div
+                            class="flex w-full justify-between items-center bg-[#F5F5F5] rounded-full py-3 pl-6 pr-[18px] lg:py-0">
+                            <div class="flex justify-center items-center gap-3 pt-0 pb-0 lg:pt-[27px] lg:pb-[23px]">
+                                <img src="./images/filter.png" alt="filter" class="h-5 w-5 block lg:hidden">
+                                <span class="text-[17px] font-bold leading-[136%] tracking-[5.61px]">Filter</span>
+                                <button class="hidden lg:block secondary-btn bg-[#E2E5E4]">Article</button>
+                                <button class="hidden lg:block secondary-btn bg-[#C9D1D9]">Blog</button>
+                                <button class="hidden lg:block secondary-btn bg-[#B8C2B7]">Case </button>
+                                <button class="hidden lg:block secondary-btn bg-[#D1C9C2]">Podcast</button>
+                                <button class="hidden lg:block secondary-btn bg-[#D5D6BC]">Interview</button>
+                                <button class="hidden lg:block secondary-btn bg-[#DAD5E0]">White paper</button>
+                            </div>
+                            <div class="hidden lg:flex justify-center items-center gap-[10px] pt-4 pb-[15px]">
+                                <button
+                                    class="cursor-pointer px-6 pt-[6px] pb-[7px] font-semibold rounded-full flex gap-3 uppercase items-center justify-center text-sm bg-[#1D1F1F] text-[var(--bg-color)]">
+                                    <span>Subscribe</span>
+                                    <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                                </button>
+                                <button
+                                    class="primary__btn py-3 flex gap-3 uppercase items-center justify-center text-base bg-[#14BB30] hover:bg-[#14BB30]/50">
+                                    <span>Other insights</span>
+                                    <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center justify-center gap-[65px]">
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-7">
+                                <div
+                                    class="flex  flex-col items-start justify-center gap-10  w-full">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#D1C9C2]">Podcast</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex  flex-col items-start justify-center gap-10  w-full">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img2.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#D5D6BC]">Interview</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex  flex-col items-start justify-center gap-10  w-full">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img3.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#C9D1D9]">Blog</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden lg:flex  flex-col items-start justify-center gap-10 w-full">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img4.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#DAD5E0]">white paper</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden lg:flex  flex-col items-start justify-center gap-10 w-full">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img5.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#D1C9C2]">Podcast</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden h-auto max-w-[300px] w-full lg:block">
+                                    <img src="./images/mask-img6.png" alt="mask-img" class="h-full w-full">
+                                </div>
+                                <div
+                                    class="hidden lg:flex  flex-col items-start justify-center w-full">
+                                    <h2 class="font-normal font-gambarino text-[50px] leading-[121%] text-[#1D1F1F]">
+                                        From Dashboards to Digital Twins: How Organizations Are</h2>
+                                    <div
+                                        class="h-auto max-w-[300px] w-full rounded-t-[10px] rounded-b-[5px] overflow-hidden">
+                                        <img src="./images/image1545.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                </div>
+                                <div
+                                    class="hidden lg:flex  flex-col items-start justify-center gap-10 w-full after:bg-[linear-gradient(180deg,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.75)_35%,rgba(255,255,255,0)_65%)]">
+                                    <div class="h-auto max-w-[337px] w-full">
+                                        <img src="./images/mask-img8.png" alt="mask-img" class="h-full w-full">
+                                    </div>
+                                    <div class="flex flex-col items-start justify-center gap-[26px]">
+                                        <button class="secondary-btn bg-[#D1C9C2]">Podcast</button>
+                                        <div class="flex flex-col items-start justify-center gap-[10px]">
+                                            <h4 class="font-bold text-[28px] leading-[100%] text-[#1D1F1F]">From
+                                                Dashboards to Digital Twins: How Organizations Are</h4>
+                                            <p class="font-normal text-[17px] leading-[150%]">AI is no longer just a
+                                                futuristic buzzword, it’s already shaping the way
+                                                we live and work. From virtual assistants that help us schedule
+                                                meetings...</p>
+                                            <span class="font-normal text-[17px] leading-[180%]">Apr 20, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="font-normal text-xl leading-[120%] text-[#14BB30]">Load more</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-[110px] pb-[90px] lg:pt-[133px] lg:pb-[144px]">
+        <div class="container px-6">
+            <div class="flex flex-col gap-25 lg:gap-46 justify-center items-center">
+                <div
+                    class="flex items-stretch flex-col justify-center gap-8 lg:gap-0 shadow-[0_10px_35px_rgba(0,0,0,0.08)] w-full rounded-[10px] overflow-hidden pb-8 lg:pb-0 lg:flex-row">
+                    <div class="max-w-[719px] w-full self-stretch">
+                        <img src="./images/imagine_world.png" alt="imagine_world" class="h-full w-full object-cover">
+                    </div>
+                    <div
+                        class="flex flex-col gap-10 lg:gap-[47px] justify-center items-start pl-6 pr-6 lg:pl-[61px] lg:pr-16 max-w-[593px] w-full bg-[#FFFFFF]">
+                        <div class="flex flex-col gap-8 lg:gap-15 justify-center items-start">
+                            <div>
+                                <span
+                                    class="text-sm leading-[25px] lg:text-[17px] font-bold lg:leading-[136%] tracking-[5.61px]">Careers</span>
+                                <h1
+                                    class="font-gambarino text-4xl font-normal leading-[100%] lg:text-[75px] lg:leading-[78%]">
+                                    Top Talent</h1>
+                            </div>
+                            <p class="font-normal text-[17px] leading-[160%] lg:text-[21px] lg:leading-[200%]">Bring
+                                your ideas, your curiosity and your
+                                code, and grow in a place that’s serious about
+                                developing your technical strengths, your right‑brain powers, your Human Ingenuity and
+                                AI skills, so every step in your career opens up your own New Horizons.</p>
+                        </div>
+                        <button
+                            class="primary__btn py-3 flex gap-3 uppercase items-center justify-center text-base bg-[#14BB30] hover:bg-[#14BB30]/50">
+                            <span class="hidden lg:block"> What future do you want to create?</span>
+                            <span class="lg:hidden block">Join us</span>
+                            <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-5">
+                    <div class="flex flex-col items-center justify-center gap-[37px]">
+                        <h1
+                            class="font-gambarino font-normal text-4xl text-center leading-[100%] lg:text-[75px] lg:leading-[78%] text-[#1D1F1F]">
+                            Our Partner
+                            <span class="text-[#14BB30]"> Ecosystem </span>
+                        </h1>
+                        <p
+                            class="hidden lg:block text-[17px] leading-[136%] font-bold text-[#313131] tracking-[5.61px]">
+                            Better
+                            Together: Platforms Built Around You</p>
+                    </div>
+                    <div class="flex flex-col items-center justify-center gap-6 lg:gap-[63px]">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-x-[23px] place-items-center">
+                            <div class="hidden lg:block max-w-[254px] w-full">
+                                <img src="./images/salesforce-logo.png" alt="salesforce-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/ms-logo.png" alt="ms-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/aws-logo.png" alt="aws-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/snowflake-logo.png" alt="snowflake-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/servicenow-logo.png" alt="salesforce-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/databricks-logo.png" alt="databricks-logo" class="h-full w-full">
+                            </div>
+                            <div class="max-w-[254px] w-full">
+                                <img src="./images/google-cloud-logo.png" alt="google-cloud-logo" class="h-full w-full">
+                            </div>
+                            <div class="hidden lg:block max-w-[254px] w-full">
+                                <img src="./images/antropic-logo.png" alt="antropic-logo" class="h-full w-full">
+                            </div>
+                        </div>
+                        <button
+                            class="primary__btn py-3 flex gap-3 uppercase items-center justify-center text-base bg-[#14BB30] hover:bg-[#14BB30]/50">
+                            <span>Partner Ecosystem</span>
+                            <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="
+        relative
+        h-[503px]
+        lg:h-screen
+        w-full
+        overflow-hidden
+        bg-[url('./images/education-bg.png')]
+        bg-cover
+        bg-center
+        bg-no-repeat
+        lg:bg-[length:100%_100%]">
+        <div class="container px-6">
+            <div class="absolute bottom-[94px] lg:bottom-[105px] z-20
+               flex flex-col items-center justify-center lg:items-start gap-9 lg:gap-[42px]">
+                <div class="flex flex-col items-center justify-center lg:items-start gap-6 lg:gap-[30px]">
+                    <h2 class="font-gambarino
+                    text-center
+                    text-4xl
+                   lg:text-[75px]
+                   lg:text-start
+                   font-normal
+                   leading-[78%]
+                   text-[var(--bg-color)]">
+                        Education for all
+                    </h2>
+                    <p class="text-sm text-center lg:text-[17px] leading-[136%] font-bold uppercase tracking-[5.61px]
+                   text-[var(--bg-color)] lg:text-start">
+                        XORIANT ENSURING NEW HORIZONS ARE ACCESSIBLE FOR ALL
+                    </p>
+                </div>
+                <button
+                    class="primary__btn px-3 flex gap-3 uppercase items-center justify-center bg-[#14BB30] hover:bg-[#14BB30]/50">
+                    <span>Beyond Business</span>
+                    <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                </button>
+            </div>
+        </div>
+    </section>
+    <section
+        class="relative bg-[url('./images/conversation-bg.jpg')] h-screen bg-cover bg-center bg-no-repeat w-full overflow-hidden">
+        <div class="container px-6">
+            <div class="absolute z-20 flex flex-col items-center gap-8 justify-center top-20 lg:top-[207px] left-1/2 z-20 lg:[272px]
+                   lg:max-w-[831px]
+                   -translate-x-1/2">
+                <h2 class="font-gambarino
+                text-4xl
+                   lg:text-[75px]
+                   font-normal
+                   leading-[100%]
+                   text-[#1D1F1F] text-center">Start a <span class="lg:text-[#14BB30] text-[var(--bg-color)]">
+                        Conversation </span> about your
+                    next horizon</h2>
+                <div class="flex items-center justify-center gap-6">
+                    <button
+                        class="hidden primary__btn px-3 lg:flex gap-3 uppercase items-center justify-center bg-[#14BB30] hover:bg-[#14BB30]/50">
+                        <span>schedule a quick call</span>
+                        <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                    </button>
+                    <button
+                        class="primary__btn px-3 flex gap-3 uppercase items-center justify-center bg-[#14BB30] hover:bg-[#14BB30]/50">
+                        <span>Contact</span>
+                        <img src="./images/arrow.png" alt="arrow " class="h-[14px] w-[14px]" />
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <section class="pt-12 pb-[37px] lg:pt-20 lg:pb-16">
+            <div class="container px-6">
+                <div class="flex flex-col lg:items-center justify-center gap-[87px]">
+                    <div class="hidden lg:block max-w-[212px] w-full">
+                        <img src="./images/footer-logo.png" alt="footer-logo" class="h-full w-full" />
+                    </div>
+                    <div class="flex items-start gap-[46px] justify-start flex-col lg:flex-row lg:gap-0">
+                        <div class="flex flex-col items-start gap-3">
+                            <h4 class="cursor-pointer text-xl font-bold leading-[21px] text-[#1D1F1F]">
+                                Industries
+                            </h4>
+                            <ul class="text-[17px] font-normal leading-[180%] text-[#1D1F1F] flex flex-col items-start">
+                                <li>Financial Services</li>
+                                <li>Technology</li>
+                                <li>Consumer</li>
+                                <li>Industrials</li>
+                                <li>Healthcare</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col items-start gap-3 ml-0 lg:ml-10">
+                            <h4 class="cursor-pointer text-xl font-bold leading-[21px] text-[#1D1F1F]">
+                                Competencies
+                            </h4>
+                            <ul class="text-[17px] font-normal leading-[180%] text-[#1D1F1F] flex flex-col items-start">
+                                <li>Engineering</li>
+                                <li>Cloud & Security</li>
+                                <li>Quality</li>
+                                <li>Data & AI</li>
+                                <li>Customer Experience</li>
+                                <li>Supply Chain</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col items-start gap-3 ml-0  lg:ml-[30px]">
+                            <h4 class="cursor-pointer text-xl font-bold leading-[21px] text-[#1D1F1F]">
+                                About
+                            </h4>
+                            <ul class="text-[17px] font-normal leading-[180%] text-[#1D1F1F] flex flex-col items-start">
+                                <li>Our Story</li>
+                                <li>Human Powered AI</li>
+                                <li>House of X-Factors</li>
+                                <li>Data & AI</li>
+                                <li>Partner Ecosystem</li>
+                                <li>Values</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col items-start gap-3 ml-0 lg:ml-[50px]">
+                            <h4 class="cursor-pointer text-xl font-bold leading-[21px] text-[#1D1F1F]">
+                                Contact
+                            </h4>
+                            <ul class="text-[17px] font-normal leading-[180%] text-[#1D1F1F] flex flex-col items-start">
+                                <li>Careers</li>
+                                <li>Insights</li>
+                                <li>Contact</li>
+                                <li>Locations</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="flex flex-col items-start lg:items-center justify-center gap-[27px] ml-0 lg:ml-[89px]">
+                            <div class="flex flex-col items-start lg:items-center justify-center gap-[27px]">
+                                <h4 class="cursor-pointer text-xl font-bold leading-[21px] text-[#1D1F1F]">
+                                    Explore new horizons
+                                </h4>
+                                <button
+                                    class="cursor-pointer rounded-full flex gap-[9px] uppercase items-center justify-center text-xs px-[21px] py-[14px] bg-[#EBEAE8] hover:bg-[#EBEAE8]/60 text-[#1D1F1F] font-bold leading-[12px]">
+                                    <span> Subscribe to our newsletter</span>
+                                    <img src="./images/arrow-black.png" alt="arrow" class="h-[10px] w-[10px]" />
+                                </button>
+                            </div>
+                            <div class="flex items-center justify-center gap-[10px] w-full">
+                                <div class="p-2">
+                                    <img src="./images/linkedin.png" alt="linkedin" />
+                                </div>
+                                <div class="p-2">
+                                    <img src="./images/instagram.png" alt="instagram" />
+                                </div>
+                                <div class="p-2">
+                                    <img src="./images/facebook.png" alt="facebook" />
+                                </div>
+                                <div class="p-2">
+                                    <img src="./images/twitter.png" alt="twitter" />
+                                </div>
+                                <div class="p-2">
+                                    <img src="./images/ytube.png" alt="ytube" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bg-[#F3F3F5] py-6 lg:py-[13px] px-6 lg:px-18">
+            <div class="flex gap-8 lg:gap-30 items-start lg:items-center justify-start flex-col lg:flex-row">
+                <div class="flex gap-[6px] items-center justify-center w-full">
+                    <div class="max-w-[34px] w-full">
+                        <img src="./images/iso-img.png" alt="iso-img" class="h-full w-full" />
+                    </div>
+                    <div class="max-w-[34px] w-full">
+                        <img src="./images/psi-img.png" alt="psi-img" class="h-full w-full" />
+                    </div>
+                    <div class="max-w-[34px] w-full">
+                        <img src="./images/soc-png.png" alt="soc-png" class="h-full w-full" />
+                    </div>
+                    <div class="max-w-[34px] w-full">
+                        <img src="./images/cdp-img.png" alt="cdp-img" class="h-full w-full" />
+                    </div>
+                </div>
+                <p
+                    class="cursor-pointer hidden text-[#717373] font-normal text-[17px] leading-[180%] lg:block whitespace-nowrap">
+                    Terms of Use | Cookie Policy | Privacy Policy | Edit Cookies |
+                    Sitemap | Ethics | Brand Policy © 2026 - All Rights Reserved
+                </p>
+                <ul
+                    class="lg:hidden flex flex-col items-start justify-start text-[#717373] font-normal text-[17px] leading-[180%]">
+                    <li>Terms of Use </li>
+                    <li>Cookie Policy </li>
+                    <li>Privacy Policy </li>
+                    <li>Edit Cookies </li>
+                    <li>Sitemap </li>
+                    <li>Ethics</li>
+                </ul>
+                <p class="lg:hidden block text-[#717373] font-normal text-sm leading-[160%] text-center">Brand Policy ©
+                    2026 - All Rights Reserved</p>
+                <div class="lg:hidden block max-w-[173px] w-full m-auto">
+                    <img src="./images/footer-logo.png" alt="footer-logo" class="h-full w-full" />
+                </div>
+            </div>
+        </section>
+    </footer>
+</body>
+
+</html>

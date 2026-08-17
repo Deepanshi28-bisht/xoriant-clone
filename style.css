@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gambarino&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #fff;
+  --btn-bg: #14BB30;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--bg-color);
+}
+
+.container {
+  width: 100%;
+  max-width: 1336px;
+  margin: auto;
+}
+
+.primary__btn {
+  padding: 6px 24px 7px 24px;
+  /* background-color: var(--btn-bg); */
+  border-radius: 16px;
+  color: var(--bg-color);
+  font-size: 12px;
+  line-height: 21px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.font-gambarino {
+  font-family: 'Gambarino', serif;
+}
+
+.first-gradient {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 20.49%, rgba(255, 255, 255, 0.78) 30.15%, #FFFFFF 84.88%);
+}
+
+.secondary-btn {
+  padding: 4px 8px 1px 8px;
+  font-weight: 600;
+  font-size: 9.22px;
+  border-radius: 16px;
+  color: #1D1F1F;
+  line-height: 120%;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+}
+
+#header.active ul {
+  color: #1D1F1F;
+}
+
+#header.active .headermain {
+  border-bottom: 1px solid #E7EBEB;
+}
+
+footer ul li {
+  cursor: pointer;
+}
+
+
+.overlay-color{
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+
+}
